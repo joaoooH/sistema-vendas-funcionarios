@@ -1,0 +1,77 @@
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-image: url('funcionario.jpg');
+    
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+body::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+}
+.container{
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 30px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px rgba(0,0,0,0.3);
+    border-radius: 20px;
+    position: relative;
+    z-index: 1;
+}
+h1,.Resgister{
+    text-align: center;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+form, .resultado, .historico{
+    display: flex;
+    flex-direction: column;
+}
+input,button{
+    margin: 10px;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    outline: none;
+    transition: 0.3s;
+}
+input:focus{
+    border-color: rgb(1,1,141);
+    box-shadow: 0 0 10px rgba(1,1,141,0.3);
+}
+button, .botao-secundario{
+    background: linear-gradient(90deg,#0011ff,#005eff);
+    font-weight: bold;
+    transition: 0.3s;
+    color: white;
+    border: none;
+    cursor: pointer;/*transforma o cursor em um icone, neste caso"mãozinha"*/
+    border-radius: 8px;
+    text-align: center;
+}
+button:hover , .botao-secundario:hover{
+    background-color: rgb(28, 94, 28);
+    transform: translateY(-2px);
+}
+.historico{
+    display: none;
+}
+.card-funcionario{
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    margin-top: 15px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}

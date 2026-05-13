@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro Vendas</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="png.image.png" type="image/x-icon">
+
+<body>
+    <div class="container">
+        <div id="Resgister">
+            <h1>Registrar Funcionário</h1>
+        </div>
+        <form id="formulario">
+            <!--Caixa de entrada que recebera uma informação do tipo texto (type="text"), salvará a informação enviada na varivel  nome criada no JS (name="nome"), apresentará uma dica (placeholder) ao usuario e por fim tornará o campo obrigatorio(required)-->
+            <input type="text" name="nome" placeholder="nome do funcionario" pattern="[A-Za-zÀ-ÿ\s]+"
+                title="Digite apenas letras" required>
+            <input type="number" placeholder="Total de Vendas" step="0.01"
+                required><!--step - n° decimal especificando a qtd de casas-->
+            <input type="number" placeholder="meta" step="0.01" required>
+            <button type="submit">Salvar</button><!--Envia as infos.-->
+        </form>
+        <!--Criando o espaço onde as informações irão aparecer-->
+        <div class="resultado" id="resultado"></div>
+        <button class="botao-secundario" onclick="toggleHistorico()">
+            Histórico
+        </button>
+        <!--Criando o espaço onde o historico irão aparecer-->
+        <div class="historico" id="historico"></div>
+    </div>
+    <!--Inserindo internamente o JS-->
+    <script>
+        //criar tres variáveis
+        
+        var formulario = document.getElementById('formulario')//captura o formulario do html
+        var resultadoDiv = document.getElementById('resultado')//Representa a div onde o resultado sera mostrado
+        var historicoDiv = document.getElementById('historico')//Representa a div onde seá exibida o historico
+        //Carrega os dados do armazenamento do navegador que é o localStorage, e da a possibilidade de criar uma lista vazia 
+        var historico = JSON.parse(localStorage.getItem('vendas')) ||
+            [];
+        formulario.addEventListener('submit', function (event) {
+
+            event.preventDefault();
+
+
+            var nome = formulario.nome.value;
+            var vendas = formulario[1].value;
+            var meta = formulario[2].value;
+            var data = new Date().toLocaleDateString();
+            
+
+            var funcionario = {
+
+                nome: nome,
+                vendas: vendas,
+                meta: meta,
+                data: data,
+            };
+
+            historico.push(funcionario);
+
+            localStorage.setItem('vendas', JSON.stringify(historico));
+
+            mostrarHistorico();
+
+            formulario.reset();
+
+        });
+        function mostrarHistorico() {
+
+            historicoDiv.innerHTML = "";
+
+            historico.forEach(function (item, index) {
+                var status = item.vendas >= item.meta
+                    ? "Meta atingida"
+                    : "Meta não atingida";
+
+                historicoDiv.innerHTML += `
+
+        <div class="card-funcionario">
+
+            <h3>${item.nome}</h3>
+
+            <p>Vendas: R$ ${item.vendas}</p>
+
+            <p>Meta: R$ ${item.meta}</p>
+
+            <button onclick="excluirFuncionario(${index})">
+                Excluir
+            </button>
+            <p>${status}</p>
+            <p>Data: ${item.data}</p>
+
+        </div>
+
+        `;
+
+            });
+
+        }
+        function excluirFuncionario(index) {
+
+            historico.splice(index, 1);
+
+            localStorage.setItem('vendas', JSON.stringify(historico));
+
+            mostrarHistorico();
+
+        }
+        function toggleHistorico() {
+
+            if (historicoDiv.style.display === "none") {
+
+                historicoDiv.style.display = "flex";
+
+            } else {
+
+                historicoDiv.style.display = "none";
+
+            }
+
+        }
+        mostrarHistorico();
+    </script>
+
+</body>
+
+</html>
